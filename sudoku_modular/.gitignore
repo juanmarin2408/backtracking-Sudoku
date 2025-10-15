@@ -1,0 +1,85 @@
+# -----------------------------
+# Python: bytecode y cachés
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# -----------------------------
+# Entornos virtuales
+# -----------------------------
+.venv/
+venv/
+env/
+ENV/
+.conda/
+.python-version
+
+# -----------------------------
+# Builds y empaquetado
+# -----------------------------
+build/
+dist/
+downloads/
+.eggs/
+*.egg-info/
+*.egg
+wheels/
+pip-wheel-metadata/
+MANIFEST
+
+# -----------------------------
+# Tests / coverage
+# -----------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# -----------------------------
+# Tipado / linters / caches
+# -----------------------------
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+.cache/
+
+# -----------------------------
+# IDEs / editores
+# -----------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# -----------------------------
+# SO (Windows / macOS)
+# -----------------------------
+Thumbs.db
+.DS_Store
+~$*
+
+# -----------------------------
+# Proyecto Sudoku: salidas
+# -----------------------------
+outputs/
+*.png
+*.gif
+*.log
+
+# -----------------------------
+# Config local / secretos
+# -----------------------------
+.env
+.env.*
+*.ini.local
+*.yaml.local
+*.toml.local
+
+# -----------------------------
+# Jupyter (por si acaso)
+# -----------------------------
+.ipynb_checkpoints/

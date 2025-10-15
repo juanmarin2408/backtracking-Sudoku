@@ -1,0 +1,46 @@
+# puzzles.py
+# Puzzles predefinidos por nivel. 0 = celda vacía.
+# Ojo: la “dificultad” es aproximada y depende de la heurística usada.
+
+from __future__ import annotations
+from typing import List, Optional
+import random
+
+# Cada string tiene 81 dígitos (fila por fila)
+PUZZLES: dict[str, List[str]] = {
+    "easy": [
+        "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+        "000260701680070090190004500820100040004602900050003028009300074040050036703018000",
+        "005300000800000020070010500400005300010070006003200080060500009004000030000009700",
+        "300200000000107000706030500070009080900020004010800050009040301000702000000008006",
+    ],
+    "medium": [
+        "003020600900305001001806400008102900700000008006708200002609500800203009005010300",
+        "200080300060070084030500209000105408000000000402706000301007040720040060004010003",
+        "400000805030000000000700000020000060000080400000010000000603070000200000000000000",
+        "300200000000107000706030500070009080900020004010800050009040301000702000000008006",
+    ],
+    "hard": [
+        "000000907000420180000705026100904000050000040000507009920108000034059000507000000",
+        "200080300060070084030500209000105408000000000402706000301007040720040060004010003",
+        "003020600900305001001806400008102900700000008006708200002609500800203009005010300",
+        "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+    ],
+}
+
+def get_puzzle(level: str, variant: Optional[int] = None, *, rng: Optional[random.Random] = None) -> str:
+    """
+    Devuelve un puzzle por nivel.
+    - variant: índice (0..n-1). Si es None, elige una variante al azar.
+    - rng: generador Random opcional para reproducibilidad.
+    """
+    if level not in PUZZLES:
+        level = "medium"  # valor por defecto razonable
+    lista = PUZZLES[level]
+    if not lista:
+        raise ValueError(f"No hay puzzles para nivel {level}")
+    if variant is None:
+        r = rng or random
+        return r.choice(lista)
+    # Permite índices fuera de rango usando módulo
+    return lista[variant % len(lista)]
